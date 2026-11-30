@@ -220,7 +220,16 @@ r_obj* vec_rbind(r_obj* xs,
     r_obj* names_to_index = r_null;
     if (r_names(xs) == r_null) {
       names_to_index = KEEP_N(r_alloc_integer(xs_size), &n_prot);
-      r_int_fill_seq(names_to_index, 1, xs_size);
+      int* v_index = r_int_begin(names_to_index);
+      r_obj* const* v_xs = r_list_cbegin(xs);
+      r_ssize id = 0;
+
+      for (r_ssize i = 0; i < xs_size; ++i) {
+        if (v_xs[i] != r_null) {
+          ++id;
+        }
+        v_index[i] = r_ssize_as_integer(id);
+      }
     } else {
       names_to_index = KEEP_N(r_names(xs), &n_prot);
     }
