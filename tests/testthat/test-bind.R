@@ -270,6 +270,24 @@ test_that("can construct an id column", {
   expect_equal(vec_rbind(a = df, df, .names_to = "id")$id, c("a", ""))
 })
 
+test_that("NULL inputs are ignored when constructing an id column (#1562)", {
+  df <- data.frame(x = 1:2)
+  empty <- df[0, , drop = FALSE]
+
+  out <- vec_rbind(NULL, df, NULL, empty, df, .names_to = "id")
+  expect_identical(out$id, c(1L, 1L, 3L, 3L))
+
+  xs <- list(drop = NULL, df)
+  kept <- Filter(Negate(is.null), xs)
+  out <- vec_rbind(!!!xs, .names_to = "id")
+  without_null <- vec_rbind(!!!kept, .names_to = "id")
+  expect_identical(out$id, without_null$id)
+  expect_identical(without_null$id, c("", ""))
+
+  out <- vec_rbind(a = NULL, df, b = df, .names_to = "id")
+  expect_identical(out$id, c("", "", "b", "b"))
+})
+
 test_that("vec_rbind() fails with arrays of dimensionality > 3", {
   expect_snapshot({
     (expect_error(vec_rbind(array(NA, c(1, 1, 1)))))
