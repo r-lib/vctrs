@@ -195,8 +195,14 @@ vec_default_cast <- function(
 
   opts <- match_fallback_opts(...)
 
-  if (is_common_class_fallback(to) && length(common_class_suffix(x, to))) {
-    return(x)
+  if (is_common_class_fallback(to)) {
+    if (length(common_class_suffix(x, to))) {
+      return(x)
+    }
+    # A foreign `[` method can add a class when slicing to the common prototype.
+    if (is_same_type(x, fallback_class_remove(to))) {
+      return(x)
+    }
   }
 
   # Data frames have special bare class and same type fallbacks
