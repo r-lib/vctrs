@@ -1,5 +1,7 @@
 # vctrs (development version)
 
+* `vec_rbind()` now combines `jsonlite` JSON columns (#1894).
+
 * Removed the vctrs methods for sf, as these now live in sf (#2143).
 
 * Fixed a performance regression for `vec_c()` and `list_unchop()` with many inputs (#2182, @kevinushey).
