@@ -216,4 +216,5 @@
         x: double
         y: double
       >> to <vctrs_foobar<x:double>> due to loss of precision.
+      Dropped variables: `y`
 
