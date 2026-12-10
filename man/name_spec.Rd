@@ -82,3 +82,4 @@ try(vec_c(x = c(a = 1), y = c(b = "2"), .name_spec = "inner"))
 # Or `rlang::zap()` to ignore both outer and inner names entirely
 vec_c(name = c(a = 1, b = 2), outer = c(c = 3), .name_spec = rlang::zap())
 }
+\keyword{internal}

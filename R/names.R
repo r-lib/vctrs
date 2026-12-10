@@ -589,6 +589,9 @@ vec_as_names_legacy <- function(names, prefix = "V", sep = "") {
 #'
 #'   See the [name specification topic][name_spec].
 #'
+#' @name name_spec
+#' @keywords internal
+#'
 #' @examples
 #' # By default, named inputs must be length 1:
 #' vec_c(name = 1)         # ok
@@ -618,7 +621,6 @@ vec_as_names_legacy <- function(names, prefix = "V", sep = "") {
 #'
 #' # Or `rlang::zap()` to ignore both outer and inner names entirely
 #' vec_c(name = c(a = 1, b = 2), outer = c(c = 3), .name_spec = rlang::zap())
-#' @name name_spec
 NULL
 
 apply_name_spec <- function(name_spec, outer, inner, n = length(inner)) {
