@@ -1141,6 +1141,22 @@ test_that("vec_rbind() doesn't fall back to c() with proxied classes (#1119)", {
   expect_identical(out, exp)
 })
 
+test_that("vec_rbind() can cast to a class added by the prototype (#1894)", {
+  local_methods(
+    `[.vctrs_foobar` = function(x, i) {
+      structure(NextMethod(), class = c("vctrs_foobar", "character"))
+    }
+  )
+  x <- data_frame(col = foobar("a"))
+  y <- data_frame(col = foobar("b"))
+
+  out <- vec_rbind(x, y)
+  expect_identical(
+    out$col,
+    structure(c("a", "b"), class = c("vctrs_foobar", "character"))
+  )
+})
+
 test_that("vec_rbind() fallback works with tibbles", {
   x <- foobar("foo")
   df <- data_frame(x = x)
