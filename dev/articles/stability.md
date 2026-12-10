@@ -246,7 +246,7 @@ c(mean, globalenv())
 #> [[1]]
 #> function (x, ...) 
 #> UseMethod("mean")
-#> <bytecode: 0x5a7047367d90>
+#> <bytecode: 0x607b2a3f0d90>
 #> <environment: namespace:base>
 #> 
 #> [[2]]
@@ -591,7 +591,7 @@ if_else(x > 2, factor("small"), factor("big"))
 #> [1] <NA>  big   big   small small
 #> Levels: small big
 if_else(x > 2, Sys.Date(), Sys.Date() + 7)
-#> [1] NA           "2026-11-27" "2026-11-27" "2026-11-20" "2026-11-20"
+#> [1] NA           "2026-12-17" "2026-12-17" "2026-12-10" "2026-12-10"
 ```
 
 By using
