@@ -1,5 +1,7 @@
 # vctrs (development version)
 
+* `vec_equal()` now errors for `NULL` inputs instead of throwing an internal error, matching `vec_compare()` (@M-Colley, #2172).
+
 * Removed the vctrs methods for sf, as these now live in sf (#2143).
 
 * Fixed a performance regression for `vec_c()` and `list_unchop()` with many inputs (#2182, @kevinushey).

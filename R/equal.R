@@ -70,6 +70,8 @@ vec_proxy_equal.default <- function(x, ...) {
 #' df <- data.frame(x = c(1, 1, 2, 1), y = c(1, 2, 1, NA))
 #' vec_equal(df, data.frame(x = 1, y = 2))
 vec_equal <- function(x, y, na_equal = FALSE, .ptype = NULL) {
+  obj_check_vector(x)
+  obj_check_vector(y)
   .Call(ffi_vec_equal, x, y, na_equal, .ptype, environment())
 }
 
