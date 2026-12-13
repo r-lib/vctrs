@@ -8,7 +8,7 @@ test_that("can compact empty elements", {
   expect_identical(list_drop_empty(x), list(1))
 })
 
-test_that("emptyness works with data frames", {
+test_that("emptiness works with data frames", {
   x <- data_frame()
   y <- data_frame(.size = 2L)
 
@@ -17,7 +17,7 @@ test_that("emptyness works with data frames", {
   expect_identical(list_drop_empty(lst), list(y))
 })
 
-test_that("emptyness works with rcrd types", {
+test_that("emptiness works with rcrd types", {
   x <- new_rcrd(list(foo = integer(), bar = numeric()))
   y <- new_rcrd(list(foo = 1L, bar = 1))
 

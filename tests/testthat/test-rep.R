@@ -95,7 +95,7 @@ test_that("`vec_rep_each()` validates `times`", {
   })
 })
 
-test_that("`vec_rep_each()` uses recyclying errors", {
+test_that("`vec_rep_each()` uses recycling errors", {
   expect_snapshot({
     (expect_error(
       my_vec_rep_each(1:2, 1:3),
@@ -121,7 +121,7 @@ test_that("`vec_rep_each()` validates `times`", {
   expect_snapshot(error = TRUE, my_vec_rep_each(c(1, 2), c(1, NA_integer_)))
 })
 
-test_that("`vec_rep_each()` uses recyclying errors", {
+test_that("`vec_rep_each()` uses recycling errors", {
   expect_snapshot(error = TRUE, my_vec_rep_each(1:2, 1:3))
 })
 

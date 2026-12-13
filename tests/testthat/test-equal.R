@@ -1,6 +1,6 @@
 # vectorised --------------------------------------------------------------
 
-test_that("throws error for unsuported type", {
+test_that("throws error for unsupported type", {
   expect_snapshot(error = TRUE, cnd_class = TRUE, {
     vec_equal(expression(x), expression(x))
   })

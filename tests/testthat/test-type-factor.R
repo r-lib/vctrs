@@ -253,7 +253,7 @@ test_that("subclassed factors / ordered factors can be restored (#1015)", {
 
 # Arithmetic and factor ---------------------------------------------------
 
-test_that("factors don't support math or arthimetic", {
+test_that("factors don't support math or arithmetic", {
   f <- factor("x")
   expect_error(vec_math("sum", f), class = "vctrs_error_unsupported")
   expect_error(vec_arith("+", f, f), class = "vctrs_error_unsupported")
