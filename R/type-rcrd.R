@@ -104,6 +104,7 @@ vec_cast.vctrs_rcrd.vctrs_rcrd <- function(x, to, ...) {
 
 #' @export
 `[[.vctrs_rcrd` <- function(x, i, ...) {
+  i <- vec_as_location2(i, vec_size(x), names = NULL)
   out <- vec_slice(vec_data(x), i)
   vec_restore(out, x)
 }

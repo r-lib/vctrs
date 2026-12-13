@@ -259,6 +259,18 @@ test_that("subsetting methods applied to each field", {
   expect_equal(x, tuple(1, 1))
 })
 
+test_that("`[[` requires a single location (#1294)", {
+  local_tuple_methods()
+  x <- tuple(1:3, 1)
+
+  expect_snapshot(error = TRUE, {
+    x[[1:2]]
+    x[[integer()]]
+    x[[NA]]
+    x[[4]]
+  })
+})
+
 test_that("subset assignment modifies each field", {
   local_tuple_methods()
   x <- tuple(c(1, 1), c(2, 2))

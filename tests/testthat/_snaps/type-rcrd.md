@@ -50,6 +50,34 @@
         .. ..$ : vctrs_tp [1:100] (1,1), (1,2), (1,3), (1,4), (1,5), (1,6), (1,7),...
         .. ..$ : int [1:100] 1 2 3 4 5 6 7 8 9 10 ...
 
+# `[[` requires a single location (#1294)
+
+    Code
+      x[[1:2]]
+    Condition
+      Error in `x[[1:2]]`:
+      ! Can't extract element with `i`.
+      x Subscript `i` must be size 1, not 2.
+    Code
+      x[[integer()]]
+    Condition
+      Error in `x[[integer()]]`:
+      ! Can't extract element with `i`.
+      x Subscript `i` must be size 1, not 0.
+    Code
+      x[[NA]]
+    Condition
+      Error in `x[[NA]]`:
+      ! Can't extract element with `i`.
+      x Subscript `i` must be a location, not an integer `NA`.
+    Code
+      x[[4]]
+    Condition
+      Error in `x[[4]]`:
+      ! Can't extract elements past the end.
+      i Location 4 doesn't exist.
+      i There are only 3 elements.
+
 # dots are an error (#1295)
 
     Code
