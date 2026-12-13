@@ -10,6 +10,11 @@
   s3_register("generics::as.ordered", "vctrs_vctr")
   s3_register("generics::as.difftime", "vctrs_vctr")
 
+  # `mtfrm()` is used by `match()` and `%in%`, only available in R >= 4.2.2
+  if (exists("mtfrm", envir = baseenv())) {
+    s3_register("base::mtfrm", "vctrs_vctr", mtfrm_vctrs_vctr)
+  }
+
   # Remove once tibble has implemented the methods
   on_package_load("tibble", {
     if (!env_has(ns_env("tibble"), "vec_ptype2.tbl_df.tbl_df")) {

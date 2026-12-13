@@ -486,6 +486,22 @@ anyDuplicated.vctrs_vctr <- function(x, incomparables = FALSE, ...) {
   vec_duplicate_any(x)
 }
 
+# `mtfrm()` is used by `match()` and `%in%`. It is registered in `.onLoad()`
+# because the generic only exists in R >= 4.2.2. Matching keys are built from
+# the equality proxy so that `match()` agrees with `vec_match()`. Elements of
+# list and data frame proxies are reduced to 128 bit hashes.
+mtfrm_vctrs_vctr <- function(x) {
+  proxy <- vec_proxy_equal(x)
+
+  if (is.data.frame(proxy)) {
+    vapply(vec_chop(proxy), hash, character(1), USE.NAMES = FALSE)
+  } else if (is.list(proxy)) {
+    vapply(proxy, hash, character(1), USE.NAMES = FALSE)
+  } else {
+    unstructure(proxy)
+  }
+}
+
 # Comparison ----------------------------------------------------------------
 
 #' @export
