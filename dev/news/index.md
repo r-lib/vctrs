@@ -2,6 +2,10 @@
 
 ## vctrs (development version)
 
+## vctrs 0.7.4
+
+CRAN release: 2026-12-10
+
 - Removed the vctrs methods for sf, as these now live in sf
   ([\#2143](https://github.com/r-lib/vctrs/issues/2143)).
 
