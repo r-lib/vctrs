@@ -1,5 +1,30 @@
 # Changelog
 
+## vctrs 0.7.4
+
+CRAN release: 2026-12-10
+
+- Removed the vctrs methods for sf, as these now live in sf
+  ([\#2143](https://github.com/r-lib/vctrs/issues/2143)).
+
+- Fixed a performance regression for
+  [`vec_c()`](https://vctrs.r-lib.org/reference/vec_c.md) and
+  [`list_unchop()`](https://vctrs.r-lib.org/reference/list_unchop.md)
+  with many inputs
+  ([\#2182](https://github.com/r-lib/vctrs/issues/2182),
+  [@kevinushey](https://github.com/kevinushey)).
+
+- Fixed a factor related
+  [`structure()`](https://rdrr.io/r/base/structure.html) call for R
+  4.7.0 compatibility
+  ([\#2198](https://github.com/r-lib/vctrs/issues/2198)).
+
+- Fixed `str.vctrs_vctr()` to work with the new spacing rules of
+  [`utils::str()`](https://rdrr.io/r/utils/str.html) in R \>=4.7.0.
+
+- Fixed a small protection bug
+  ([\#2173](https://github.com/r-lib/vctrs/issues/2173)).
+
 ## vctrs 0.7.3
 
 CRAN release: 2026-04-11
@@ -20,6 +45,7 @@ CRAN release: 2026-03-21
   Previously:
 
   ``` r
+
   x <- structure(1, foo = "bar")
   to <- 2
   vec_restore(x, to)
@@ -49,6 +75,7 @@ CRAN release: 2026-03-21
   ([\#2154](https://github.com/r-lib/vctrs/issues/2154)).
 
   ``` r
+
   # Only difference is the attribute name
   x <- list(
     structure(1, foo = 2),
@@ -165,6 +192,7 @@ CRAN release: 2026-01-16
   example:
 
   ``` r
+
   # Restricts the element type, but not the size (default behavior)
   list_of(1:2, 3:4, .ptype = integer(), .size = zap())
 
@@ -1927,7 +1955,7 @@ CRAN release: 2020-02-20
 - [`vec_slice()`](https://vctrs.r-lib.org/reference/vec_slice.md) and
   [`vec_chop()`](https://vctrs.r-lib.org/reference/vec_chop.md) now work
   correctly with
-  [`bit64::integer64()`](https://rdrr.io/pkg/bit64/man/bit64-package.html)
+  [`bit64::integer64()`](https://bit64.r-lib.org/reference/bit64-package.html)
   objects when an `NA` subscript is supplied. By extension, this means
   that [`vec_init()`](https://vctrs.r-lib.org/reference/vec_init.md) now
   works with these objects as well
