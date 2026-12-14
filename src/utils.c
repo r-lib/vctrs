@@ -1723,7 +1723,7 @@ void c_print_backtrace(void) {
 
   free(strings);
 #else
-  Rprintf("vctrs must be compliled with -DRLIB_DEBUG.");
+  Rprintf("vctrs must be compiled with -DRLIB_DEBUG.");
 #endif
 }
 

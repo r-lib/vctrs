@@ -2,7 +2,7 @@ Unique performance
 ================
 
 Exploration of the performance of unique as a proxy for the performance
-of the underyling dictionary + hash code.
+of the underlying dictionary + hash code.
 
 ``` r
 library(tidyverse)
@@ -15,7 +15,7 @@ make_vec <- function(type, n, mix) {
     constant = rep(0L, n),
     "50-50" = c(1:(n/2), rep(0L, n / 2))
   )
-  
+
   as.vector(x, as.character(type))
 }
 ```

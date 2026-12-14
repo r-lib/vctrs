@@ -1,4 +1,4 @@
-# throws error for unsuported type
+# throws error for unsupported type
 
     Code
       vec_equal(expression(x), expression(x))
@@ -30,4 +30,3 @@
     Condition
       Error in `vec_equal()`:
       ! `na_equal` must be `TRUE` or `FALSE`.
-

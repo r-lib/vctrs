@@ -130,7 +130,7 @@
       Error in `my_vec_rep_each()`:
       ! `my_times` can't be missing. Location 2 is missing.
 
-# `vec_rep_each()` uses recyclying errors
+# `vec_rep_each()` uses recycling errors
 
     Code
       (expect_error(my_vec_rep_each(1:2, 1:3), class = "vctrs_error_recycle_incompatible_size")
@@ -156,4 +156,3 @@
       Error in `vec_unrep()`:
       ! `x` must be a vector, not an environment.
       i Read our FAQ about scalar types (`?vctrs::faq_error_scalar_type`) to learn more.
-
