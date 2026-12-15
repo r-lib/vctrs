@@ -791,3 +791,34 @@ test_that("anyNA(recursive = TRUE) works with lists (#1278)", {
   expect_false(anyNA(x))
   expect_true(anyNA(x, recursive = TRUE))
 })
+
+test_that("`match()` and `%in%` use the equality proxy via `mtfrm()` (#1904)", {
+  skip_if_not(exists("mtfrm", envir = baseenv()))
+
+  # vctr
+  x <- new_vctr(c(1, 2, 3), class = "vctrs_mtfrm")
+  y <- new_vctr(c(3, NA, 1, NA), class = "vctrs_mtfrm")
+
+  expect_true(x[[1]] %in% x)
+  expect_identical(match(y, x), vec_match(y, x))
+  expect_identical(y %in% x, vec_in(y, x))
+  expect_identical(match(x, y), vec_match(x, y))
+
+  # rcrd
+  r <- new_rcrd(
+    list(a = c(1, 2, NA, 1), b = c("x", "y", NA, "z")),
+    class = "vctrs_mtfrm_rcrd"
+  )
+  needles <- r[c(3, 2, 4, 1)]
+  haystack <- r[c(1, 2, 3)]
+
+  expect_identical(match(needles, haystack), vec_match(needles, haystack))
+  expect_identical(needles %in% haystack, vec_in(needles, haystack))
+  expect_identical(match(needles, haystack), c(3L, 2L, NA, 1L))
+
+  # list-of
+  l <- new_list_of(list(1:2, 3L, NULL, 1:2), ptype = integer())
+  expect_identical(match(l, l[c(2, 1)]), vec_match(l, l[c(2, 1)]))
+  expect_identical(l %in% l[2], vec_in(l, l[2]))
+  expect_identical(match(l, l[c(2, 1)]), c(2L, 1L, NA, 2L))
+})
