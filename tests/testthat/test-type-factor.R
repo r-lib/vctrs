@@ -258,3 +258,36 @@ test_that("factors don't support math or arthimetic", {
   expect_error(vec_math("sum", f), class = "vctrs_error_unsupported")
   expect_error(vec_arith("+", f, f), class = "vctrs_error_unsupported")
 })
+
+test_that("factor subclasses with `factor` as first class combine like factors (#2054)", {
+  f <- structure(factor(c("a", "b")), class = c("factor", "foo_factor"))
+  g <- structure(factor(c("b", "c")), class = c("factor", "foo_factor"))
+
+  expect_identical(vec_ptype2(f, f), factor(levels = c("a", "b")))
+  expect_identical(vec_ptype2(f, g), factor(levels = c("a", "b", "c")))
+  expect_identical(vec_ptype2(f, "x"), character())
+  expect_identical(vec_ptype2("x", f), character())
+  expect_identical(
+    vec_ptype2(f, factor("z")),
+    factor(levels = c("a", "b", "z"))
+  )
+
+  expect_identical(vec_c(f, g), factor(c("a", "b", "b", "c")))
+  expect_identical(vec_c(f, "x"), c("a", "b", "x"))
+
+  df <- data.frame(x = f)
+  expect_identical(vec_rbind(df, df)$x, factor(c("a", "b", "a", "b")))
+})
+
+test_that("ordered subclasses with `ordered` as first class combine like ordered factors (#2054)", {
+  o <- structure(
+    ordered(c("a", "b")),
+    class = c("ordered", "foo_ordered", "factor")
+  )
+
+  expect_identical(vec_ptype2(o, o), ordered(character(), levels = c("a", "b")))
+  expect_identical(vec_ptype2(o, "x"), character())
+  expect_identical(vec_ptype2("x", o), character())
+  expect_identical(vec_c(o, o), ordered(c("a", "b", "a", "b")))
+  expect_identical(vec_c(o, "x"), c("a", "b", "x"))
+})

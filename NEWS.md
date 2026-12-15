@@ -1,5 +1,7 @@
 # vctrs (development version)
 
+* Subclasses of factors that have `"factor"` or `"ordered"` as their first class now combine and cast like factors, instead of failing with an internal error in `vec_ptype2()` and `vec_cast()` (@M-Colley, #2054).
+
 # vctrs 0.7.4
 
 * Removed the vctrs methods for sf, as these now live in sf (#2143).

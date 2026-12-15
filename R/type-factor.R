@@ -83,6 +83,11 @@ vec_ptype_abbr.ordered <- function(x, ...) {
 
 # Coerce ------------------------------------------------------------------
 
+fct_as_bare <- function(x) {
+  class(x) <- if (inherits(x, "ordered")) c("ordered", "factor") else "factor"
+  x
+}
+
 #' @rdname new_factor
 #' @export vec_ptype2.factor
 #' @method vec_ptype2 factor
@@ -92,15 +97,18 @@ vec_ptype2.factor <- function(x, y, ...) {
 }
 #' @export
 vec_ptype2.factor.factor <- function(x, y, ...) {
-  stop_native_implementation("vec_ptype2.factor.factor")
+  # Reached only for subclasses of factors, bare factors are handled in C
+  vec_ptype2(fct_as_bare(x), fct_as_bare(y), ...)
 }
 #' @export
 vec_ptype2.character.factor <- function(x, y, ...) {
-  stop_native_implementation("vec_ptype2.character.factor")
+  # Reached only for subclasses of factors, bare factors are handled in C
+  vec_ptype2(x, fct_as_bare(y), ...)
 }
 #' @export
 vec_ptype2.factor.character <- function(x, y, ...) {
-  stop_native_implementation("vec_ptype2.factor.character")
+  # Reached only for subclasses of factors, bare factors are handled in C
+  vec_ptype2(fct_as_bare(x), y, ...)
 }
 
 #' @rdname new_factor
@@ -112,15 +120,18 @@ vec_ptype2.ordered <- function(x, y, ...) {
 }
 #' @export
 vec_ptype2.ordered.ordered <- function(x, y, ...) {
-  stop_native_implementation("vec_ptype2.ordered.ordered")
+  # Reached only for subclasses of factors, bare factors are handled in C
+  vec_ptype2(fct_as_bare(x), fct_as_bare(y), ...)
 }
 #' @export
 vec_ptype2.ordered.character <- function(x, y, ...) {
-  stop_native_implementation("vec_ptype2.ordered.character")
+  # Reached only for subclasses of factors, bare factors are handled in C
+  vec_ptype2(fct_as_bare(x), y, ...)
 }
 #' @export
 vec_ptype2.character.ordered <- function(x, y, ...) {
-  stop_native_implementation("vec_ptype2.character.ordered")
+  # Reached only for subclasses of factors, bare factors are handled in C
+  vec_ptype2(x, fct_as_bare(y), ...)
 }
 
 #' @export
@@ -201,7 +212,7 @@ vec_cast.factor.character <- function(x, to, ...) {
 }
 #' @export
 vec_cast.character.factor <- function(x, to, ...) {
-  stop_native_implementation("vec_cast.character.factor")
+  vec_cast(fct_as_bare(x), to, ...)
 }
 
 #' @rdname new_factor
@@ -227,7 +238,7 @@ vec_cast.ordered.character <- function(x, to, ...) {
 }
 #' @export
 vec_cast.character.ordered <- function(x, to, ...) {
-  stop_native_implementation("vec_cast.character.ordered")
+  vec_cast(fct_as_bare(x), to, ...)
 }
 
 # Math and arithmetic -----------------------------------------------------
