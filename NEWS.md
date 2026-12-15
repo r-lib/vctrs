@@ -2,6 +2,8 @@
 
 * `[[.vctrs_rcrd` now errors when `i` doesn't select exactly one element, instead of returning a record of size greater than 1 (@M-Colley, #1294).
 
+# vctrs 0.7.4
+
 * Removed the vctrs methods for sf, as these now live in sf (#2143).
 
 * Fixed a performance regression for `vec_c()` and `list_unchop()` with many inputs (#2182, @kevinushey).
