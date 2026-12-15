@@ -1,5 +1,7 @@
 # vctrs (development version)
 
+* `vec_equal()` now errors for `NULL` inputs instead of throwing an internal error, matching `vec_compare()` (@M-Colley, #2172).
+
 # vctrs 0.7.4
 
 * Removed the vctrs methods for sf, as these now live in sf (#2143).

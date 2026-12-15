@@ -7,6 +7,39 @@
       ! `x` must be a vector, not an expression vector.
       i Read our FAQ about scalar types (`?vctrs::faq_error_scalar_type`) to learn more.
 
+# throws error for `NULL` inputs (#2172)
+
+    Code
+      vec_equal(NULL, 1)
+    Condition
+      Error in `vec_equal()`:
+      ! `x` must be a vector, not `NULL`.
+      i Read our FAQ about scalar types (`?vctrs::faq_error_scalar_type`) to learn more.
+    Code
+      vec_equal(1, NULL)
+    Condition
+      Error in `vec_equal()`:
+      ! `y` must be a vector, not `NULL`.
+      i Read our FAQ about scalar types (`?vctrs::faq_error_scalar_type`) to learn more.
+    Code
+      new_vctr(1) == NULL
+    Condition
+      Error in `vec_equal()`:
+      ! `y` must be a vector, not `NULL`.
+      i Read our FAQ about scalar types (`?vctrs::faq_error_scalar_type`) to learn more.
+    Code
+      NULL == new_vctr(1)
+    Condition
+      Error in `vec_equal()`:
+      ! `x` must be a vector, not `NULL`.
+      i Read our FAQ about scalar types (`?vctrs::faq_error_scalar_type`) to learn more.
+    Code
+      new_vctr(1) < NULL
+    Condition
+      Error in `vec_compare()`:
+      ! `y` must be a vector, not `NULL`.
+      i Read our FAQ about scalar types (`?vctrs::faq_error_scalar_type`) to learn more.
+
 # `na_equal` is validated
 
     Code

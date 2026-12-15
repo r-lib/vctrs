@@ -6,6 +6,16 @@ test_that("throws error for unsuported type", {
   })
 })
 
+test_that("throws error for `NULL` inputs (#2172)", {
+  expect_snapshot(error = TRUE, {
+    vec_equal(NULL, 1)
+    vec_equal(1, NULL)
+    new_vctr(1) == NULL
+    NULL == new_vctr(1)
+    new_vctr(1) < NULL
+  })
+})
+
 test_that("correct behaviour for basic vectors", {
   expect_equal(vec_equal(c(TRUE, FALSE), TRUE), c(TRUE, FALSE))
   expect_equal(vec_equal(c(1L, 2L), 1L), c(TRUE, FALSE))
