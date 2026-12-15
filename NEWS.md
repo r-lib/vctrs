@@ -2,6 +2,8 @@
 
 * `match()` and `%in%` now work for `vctrs_vctr` objects, including records and `<list_of>`, through a new `mtfrm()` method that is based on `vec_proxy_equal()` (@M-Colley, #1904).
 
+# vctrs 0.7.4
+
 * Removed the vctrs methods for sf, as these now live in sf (#2143).
 
 * Fixed a performance regression for `vec_c()` and `list_unchop()` with many inputs (#2182, @kevinushey).
