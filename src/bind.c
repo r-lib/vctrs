@@ -82,8 +82,20 @@ r_obj* vec_rbind(r_obj* xs,
   KEEP_N(ptype, &n_prot);
 
   if (ptype == r_null) {
+    r_obj* out = KEEP_N(new_data_frame(r_globals.empty_list, 0), &n_prot);
+
+    // Zero inputs, but `.names_to` still names a column of the output
+    if (r_is_string(names_to)) {
+      out = cbind_names_to(
+        r_names(xs) != r_null,
+        r_chr_get(names_to, 0),
+        out,
+        error_call
+      );
+    }
+
     FREE(n_prot);
-    return new_data_frame(r_globals.empty_list, 0);
+    return out;
   }
   if (r_typeof(ptype) == R_TYPE_logical && r_length(ptype) == 0) {
     ptype = as_df_row_impl(

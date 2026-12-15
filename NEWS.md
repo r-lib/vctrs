@@ -1,5 +1,7 @@
 # vctrs (development version)
 
+* `vec_rbind()` with `.names_to` now returns the `.names_to` column when there are no inputs, instead of a data frame without columns (@M-Colley, #1627).
+
 # vctrs 0.7.4
 
 * Removed the vctrs methods for sf, as these now live in sf (#2143).

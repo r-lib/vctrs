@@ -270,6 +270,29 @@ test_that("can construct an id column", {
   expect_equal(vec_rbind(a = df, df, .names_to = "id")$id, c("a", ""))
 })
 
+test_that("`.names_to` adds a column when there are no inputs (#1627)", {
+  expect_identical(
+    vec_rbind(.names_to = "id"),
+    data_frame(id = integer())
+  )
+  expect_identical(
+    vec_rbind(NULL, NULL, .names_to = "id"),
+    data_frame(id = integer())
+  )
+
+  # Same type as when there are unnamed inputs
+  df <- data.frame(x = 1)
+  expect_identical(
+    vec_ptype(vec_rbind(df, .names_to = "id")$id),
+    vec_ptype(vec_rbind(.names_to = "id")$id)
+  )
+
+  # Unchanged
+  expect_identical(vec_rbind(), data_frame())
+  expect_identical(vec_rbind(.names_to = NULL), data_frame())
+  expect_identical(vec_rbind(.names_to = rlang::zap()), data_frame())
+})
+
 test_that("vec_rbind() fails with arrays of dimensionality > 3", {
   expect_snapshot({
     (expect_error(vec_rbind(array(NA, c(1, 1, 1)))))
