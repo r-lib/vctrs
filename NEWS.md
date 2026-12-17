@@ -1,5 +1,7 @@
 # vctrs (development version)
 
+* `vec_slice()` reports an improved error for data frames containing `NULL` columns (#2176).
+
 # vctrs 0.7.4
 
 * Removed the vctrs methods for sf, as these now live in sf (#2143).
