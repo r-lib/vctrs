@@ -35,6 +35,14 @@
       i Location 3 doesn't exist.
       i There are only 2 elements.
 
+# can't slice data frames with `NULL` columns (#2176)
+
+    Code
+      vec_slice(df, integer())
+    Condition
+      Error in `vec_slice()`:
+      ! Unexpected `NULL` column found in a data frame.
+
 # can slice with double indices
 
     Code

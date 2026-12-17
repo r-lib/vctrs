@@ -181,6 +181,10 @@ r_obj* df_slice(r_obj* x, r_obj* subscript) {
   for (r_ssize i = 0; i < n; ++i) {
     r_obj* elt = r_list_get(x, i);
 
+    if (elt == r_null) {
+      r_abort("Unexpected `NULL` column found in a data frame.");
+    }
+
     if (vec_size(elt) != size) {
       r_stop_internal("Column `%s` (size %" R_PRI_SSIZE ") must match the data frame (size %" R_PRI_SSIZE ").",
                       r_chr_get_c_string(nms, i),

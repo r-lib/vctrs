@@ -147,6 +147,13 @@ test_that("can subset empty data frames", {
   expect_equal(vec_size(vec_slice(df, 1:3)), 3)
 })
 
+test_that("can't slice data frames with `NULL` columns (#2176)", {
+  df <- new_data_frame(list(x = integer(), y = NULL), n = 0L)
+  expect_snapshot(error = TRUE, {
+    vec_slice(df, integer())
+  })
+})
+
 test_that("ignores NA in logical subsetting", {
   x <- c(NA, 1, 2)
   expect_equal(vec_slice(x, x > 0), c(NA, 1, 2))
