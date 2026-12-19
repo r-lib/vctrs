@@ -523,7 +523,15 @@ stop_lossy_cast <- function(
   class = NULL,
   call = caller_env()
 ) {
-  stop_incompatible_cast(
+  header <- list()
+  if (
+    !is_null(message) &&
+      !has_name(match.call(expand.dots = FALSE)[["..."]], "header")
+  ) {
+    header <- list(header = message)
+  }
+
+  inject(stop_incompatible_cast(
     x = x,
     to = to,
     result = result,
@@ -533,9 +541,11 @@ stop_lossy_cast <- function(
     x_arg = x_arg,
     to_arg = to_arg,
     details = details,
+    message = message,
+    !!!header,
     class = c(class, "vctrs_error_cast_lossy"),
     call = call
-  )
+  ))
 }
 
 #' @export
@@ -549,11 +559,13 @@ cnd_header.vctrs_error_cast_lossy <- function(cnd, ...) {
 }
 #' @export
 cnd_body.vctrs_error_cast_lossy <- function(cnd, ...) {
-  if (length(cnd$locations)) {
+  locations <- if (length(cnd$locations)) {
     format_error_bullets(inline_list("Locations: ", cnd$locations))
   } else {
     character()
   }
+
+  c(locations, cnd$details)
 }
 
 loss_type <- function(x) {

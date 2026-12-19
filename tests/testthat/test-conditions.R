@@ -180,6 +180,51 @@ test_that("lossy cast errors are internal", {
   expect_error(vec_cast(1.5, int()), "convert")
 })
 
+test_that("lossy cast errors use custom messages and details", {
+  fail <- function(...) {
+    maybe_lossy_cast(
+      1L,
+      1.5,
+      integer(),
+      lossy = TRUE,
+      x_arg = "x",
+      to_arg = "to",
+      class = "fractional_cast_error",
+      ...
+    )
+  }
+
+  default <- catch_cnd(fail())
+  message <- catch_cnd(fail(message = "Expected whole numbers."))
+  details <- catch_cnd(fail(details = "Choose how to round fractional values."))
+
+  expect_identical(cnd_header(message), "Expected whole numbers.")
+  expect_identical(cnd_body(message), cnd_body(default))
+  expect_identical(cnd_header(details), cnd_header(default))
+  expect_identical(
+    cnd_body(details),
+    c(cnd_body(default), "Choose how to round fractional values.")
+  )
+  expect_identical(class(message), class(default))
+  expect_identical(class(details), class(default))
+  expect_identical(allow_lossy_cast(fail(message = "Expected whole numbers.")), 1L)
+
+  expect_error(
+    fail(message = "Expected whole numbers.", details = "Choose how to round."),
+    "Can't supply both `message` and `details`."
+  )
+
+  subclass <- catch_cnd(fail(
+    header = "Subclass-specific header.",
+    message = "Expected whole numbers."
+  ))
+  expect_identical(cnd_header(subclass), "Subclass-specific header.")
+
+  subclass <- catch_cnd(fail(header = NULL))
+  expect_true(has_name(subclass, "header"))
+  expect_null(subclass$header)
+})
+
 test_that("lossy cast from character to factor mentions loss of generality", {
   expect_snapshot({
     (expect_error(vec_cast("a", factor("b")), class = "vctrs_error_cast_lossy"))
